@@ -71,8 +71,7 @@ function school_add_custom_image_sizes( $size_names ) {
 add_filter( 'image_size_names_choose', 'school_add_custom_image_sizes' );
 
 // Load custom blocks.
-
-// require get_theme_file_path() . '/mindset-blocks/mindset-blocks.php';
+require get_theme_file_path() . '/school-blocks/school-blocks.php';
 
 /**
 * Custom Post Types & Custom Taxonomies - If you pay attention, the get-theme-file-path() and get-template-directory() are two functions with different names, but their functionality is the same.
