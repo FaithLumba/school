@@ -1,0 +1,104 @@
+<?php
+function school_register_custom_post_types() {
+    
+// Register Student Custom Post Type
+$labels = array(
+    'name'                  => _x( 'Students', 'post type general name', 'school-theme' ),
+    'singular_name'         => _x( 'Student', 'post type singular name', 'school-theme' ),
+    'menu_name'             => _x( 'Students', 'admin menu', 'school-theme' ),
+    'add_new'               => _x( 'Add New', 'student', 'school-theme' ),
+    'add_new_item'          => __( 'Add New Student', 'school-theme' ),
+    'new_item'              => __( 'New Student', 'school-theme' ),
+    'edit_item'             => __( 'Edit Student', 'school-theme' ),
+    'view_item'             => __( 'View Student', 'school-theme'  ),
+    'all_items'             => __( 'All Student', 'school-theme' ),
+    'search_items'          => __( 'Search Student', 'school-theme' ),
+    'parent_item_colon'     => __( 'Parent Student:', 'school-theme' ),
+    'not_found'             => __( 'No student found.', 'school-theme' ),
+    'not_found_in_trash'    => __( 'No students found in Trash.', 'school-theme' ),
+    'item_link'             => __( 'Student link.', 'school-theme' ),
+    'item_link_description' => __( 'A link to a student.', 'school-theme' ),
+);
+
+$args = array(
+    'labels'             => $labels,
+    'public'             => true,
+    'publicly_queryable' => true,
+    'show_ui'            => true,
+    'show_in_menu'       => true,
+    'show_in_rest'       => true,
+    'query_var'          => true,
+    'rewrite'            => array( 'slug' => 'students' ),
+    'capability_type'    => 'post',
+    'has_archive'        => True,
+    'hierarchical'       => false,
+    'menu_position'      => 5,
+    'menu_icon'          => 'dashicons-book',
+    'supports'           => array( 'title', 'editor', 'thumbnail'),
+    'template_lock'      => 'all',
+    'template' => array(
+        array( 
+            'core/paragraph', 
+            array(
+                'placeholder' => 'Add Description...',
+            )
+        ),
+        array( 
+            'core/button', 
+            array(
+                'placeholder' => 'See My Profile...',
+            )
+        ),
+    ),
+);
+register_post_type( 'fwd-student', $args );
+
+}
+
+add_action( 'init', 'school_register_custom_post_types' );
+
+//Register Taxonomy
+function school_register_taxonomies() {
+    $labels = array(
+        'name'                  => _x( 'Specialities', 'taxonomy general name', 'school-theme' ),
+        'singular_name'         => _x( 'Speciality', 'taxonomy singular name', 'school-theme' ),
+        'search_items'          => __( 'Search Specialities', 'school-theme' ),
+        'all_items'             => __( 'All Specialities', 'school-theme' ),
+        'parent_item'           => __( 'Parent Speciality', 'school-theme' ),
+        'parent_item_colon'     => __( 'Parent Speciality:', 'school-theme' ),
+        'edit_item'             => __( 'Edit Speciality', 'school-theme' ),
+        'view_item'             => __( 'View Speciality', 'school-theme' ),
+        'update_item'           => __( 'Update Speciality', 'school-theme' ),
+        'add_new_item'          => __( 'Add New Speciality', 'school-theme' ),
+        'new_item_name'         => __( 'New Speciality Name', 'school-theme' ),
+        'menu_name'             => __( 'Speciality', 'school-theme' ),
+        'not_found'             => __( 'No specialities found.', 'school-theme' ),
+        'no_terms'              => __( 'No specialities', 'school-theme' ),
+        'items_list_navigation' => __( 'Specialities list navigation', 'school-theme' ),
+        'items_list'            => __( 'Specialities list', 'school-theme' ),
+        'item_link'             => __( 'Speciality Link', 'school-theme' ),
+        'item_link_description' => __( 'A link to a speciality.', 'school-theme' ),
+    );
+
+    $args = array(
+        'hierarchical'      => true,
+        'labels'            => $labels,
+        'show_ui'           => true,
+        'show_in_menu'      => true,
+        'show_in_nav_menu'  => true,
+        'show_in_rest'      => true,
+        'show_admin_column' => true,
+        'query_var'         => true,
+        'rewrite'           => array( 'slug' => 'student-categories' ),
+    );
+    register_taxonomy( 'fwd-student-category', array( 'fwd-student' ), $args );
+}
+add_action( 'init', 'school_register_taxonomies' );
+
+//This function flushes rewrite rules on theme activation to ensure custom post types work correctly.
+function school_rewrite_flush() {
+    school_register_custom_post_types();
+    // school_register_taxonomies();
+    flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'school_rewrite_flush' );
