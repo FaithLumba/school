@@ -51,9 +51,64 @@ $args = array(
         ),
     ),
 );
+
 register_post_type( 'fwd-student', $args );
 
-}
+
+
+// Register Staff Custom Post Type 
+$labels = array(
+    'name'                  => _x( 'Staff', 'post type general name', 'school-theme' ),
+    'singular_name'         => _x( 'Staff Member', 'post type singular name', 'school-theme' ),
+    'menu_name'             => _x( 'Staff', 'admin menu', 'school-theme' ),
+    'add_new'               => _x( 'Add New', 'staff', 'school-theme' ),
+    'add_new_item'          => __( 'Add New Staff Member', 'school-theme' ),
+    'new_item'              => __( 'New Staff Member', 'school-theme' ),
+    'edit_item'             => __( 'Edit Staff Member', 'school-theme' ),
+    'view_item'             => __( 'View Staff Member', 'school-theme'  ),
+    'all_items'             => __( 'All Staff Member', 'school-theme' ),
+    'search_items'          => __( 'Search Staff Member', 'school-theme' ),
+    'parent_item_colon'     => __( 'Parent Staff Member:', 'school-theme' ),
+    'not_found'             => __( 'No staff found.', 'school-theme' ),
+    'not_found_in_trash'    => __( 'No staff found in Trash.', 'school-theme' ),
+    'item_link'             => __( 'Staff Member link.', 'school-theme' ),
+    'item_link_description' => __( 'A link to a staff member.', 'school-theme' ),
+);
+
+$args = array(
+    'labels'             => $labels,
+    'public'             => true,
+    'publicly_queryable' => true,
+    'show_ui'            => true,
+    'show_in_menu'       => true,
+    'show_in_rest'       => true,
+    'query_var'          => true,
+    'rewrite'            => array( 'slug' => 'staff' ),
+    'capability_type'    => 'post',
+    'has_archive'        => false,
+    'hierarchical'       => false,
+    'menu_position'      => 6,
+    'menu_icon'          => 'dashicons-groups',
+    'supports'           => array( 'title', 'editor', 'thumbnail'),
+    'template_lock'      => 'all',
+    'template' => array(
+        array( 
+            'core/paragraph', 
+            array(
+                'placeholder' => 'Add Job Title...',
+            )
+        ),
+        array( 
+            'core/paragraph', 
+            array(
+                'placeholder' => 'Add Email Address...',
+            )
+        ),
+    ),
+);
+register_post_type( 'fwd-staff', $args );
+
+} 
 
 add_action( 'init', 'school_register_custom_post_types' );
 
