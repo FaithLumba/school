@@ -182,12 +182,7 @@ function school_register_taxonomies() {
         'show_admin_column' => true,
         'query_var'         => true,
         'rewrite'           => array( 'slug' => 'staff-types' ),
-        'capabilities'      => array (
-            'manage_terms'  =>'do_not_allow',
-            'edit_terms'  =>'do_not_allow',
-            'delete_terms'  =>'do_not_allow',
-            'assign_terms'  =>'edit_posts',
-        ),
+     
     );
     register_taxonomy( 'fwd-staff-type', array( 'fwd-staff' ), $args );
 
