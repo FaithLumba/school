@@ -48,4 +48,6 @@ function school_register_custom_fields() {
 }
 add_action( 'init', 'school_register_custom_fields' );
 
+require get_theme_file_path() . '/school-blocks/aos/aos.php';
+
 
