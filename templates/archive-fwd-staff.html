@@ -1,0 +1,27 @@
+<!-- wp:group {"style":{"position":{"type":"sticky","top":"0px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group"><!-- wp:template-part {"slug":"header","tagName":"header","align":"full"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"main","metadata":{"name":"Main"},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group"><!-- wp:query-title {"type":"archive","textAlign":"center","showPrefix":false,"metadata":{"name":"Staff"}} /-->
+
+<!-- wp:paragraph -->
+<p>Staff members are the people who work in an organization or institution and help it function effectively. In a school, staff includes teachers, administrators, and support personnel who work together to create a positive learning environment for students. Teachers provide instruction and guide students in their studies, while administrative staff manage operations and communication within the school. Support staff, such as librarians and office assistants, help with daily tasks that keep the school running smoothly. Together, staff members contribute their skills and dedication to support education, organization, and the overall success of the institution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query {"queryId":2,"query":{"perPage":6,"pages":0,"offset":0,"postType":"fwd-staff","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":{"fwd-staff-type":[10,11]},"parents":[],"format":[]},"layout":{"contentSize":null,"type":"constrained"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
+<!-- wp:group {"metadata":{"name":"Article"}} -->
+<div class="wp-block-group"><!-- wp:post-terms {"term":"fwd-staff-type"} /-->
+
+<!-- wp:post-featured-image {"isLink":true} /-->
+
+<!-- wp:post-title {"isLink":true,"fontSize":"small"} /-->
+
+<!-- wp:post-content /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
