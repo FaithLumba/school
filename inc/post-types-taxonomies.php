@@ -85,7 +85,7 @@ $args = array(
     'query_var'          => true,
     'rewrite'            => array( 'slug' => 'staff' ),
     'capability_type'    => 'post',
-    'has_archive'        => false,
+    'has_archive'        => true,
     'hierarchical'       => false,
     'menu_position'      => 6,
     'menu_icon'          => 'dashicons-groups',
@@ -182,12 +182,12 @@ function school_register_taxonomies() {
         'show_admin_column' => true,
         'query_var'         => true,
         'rewrite'           => array( 'slug' => 'staff-types' ),
-        // 'capabilities'      => array (
-        //     'manage_terms'  =>'do_not_allow',
-        //     'edit_terms'  =>'do_not_allow',
-        //     'delete_terms'  =>'do_not_allow',
-        //     'assign_terms'  =>'edit_posts',
-        // ),
+        'capabilities'      => array (
+            'manage_terms'  =>'do_not_allow',
+            'edit_terms'  =>'do_not_allow',
+            'delete_terms'  =>'do_not_allow',
+            'assign_terms'  =>'edit_posts',
+        ),
     );
     register_taxonomy( 'fwd-staff-type', array( 'fwd-staff' ), $args );
 }
