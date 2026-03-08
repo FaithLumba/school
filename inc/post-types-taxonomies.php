@@ -113,7 +113,7 @@ register_post_type( 'fwd-staff', $args );
 
 add_action( 'init', 'school_register_custom_post_types' );
 
-//Register Speciality Taxonomy
+//Register Speciality (student) Taxonomy
 function school_register_taxonomies() {
     $labels = array(
         'name'                  => _x( 'Specialities', 'taxonomy general name', 'school-theme' ),
@@ -182,29 +182,41 @@ function school_register_taxonomies() {
         'show_admin_column' => true,
         'query_var'         => true,
         'rewrite'           => array( 'slug' => 'staff-types' ),
-     
+        // 'capabilities'      => array (
+        //     'manage_terms'  =>'do_not_allow',
+        //     'edit_terms'  =>'do_not_allow',
+        //     'delete_terms'  =>'do_not_allow',
+        //     'assign_terms'  =>'edit_posts',
+        // ),
     );
     register_taxonomy( 'fwd-staff-type', array( 'fwd-staff' ), $args );
-
-
-
-
 }
+
 add_action( 'init', 'school_register_taxonomies' );
 
 //This function flushes rewrite rules on theme activation to ensure custom post types work correctly.
 function school_rewrite_flush() {
     school_register_custom_post_types();
-    // school_register_taxonomies();
+    school_register_taxonomies();
     flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'school_rewrite_flush' );
 
-function school_staff_title_placeholder($title, $post) {
-    if ($post->post_type === 'fwd-staff') {
-        return 'Add Staff Name';
+//change add title to add student name
+function school_student_title_placeholder($title, $post) {
+    if ($post->post_type === 'fwd-student') {
+        return 'Add student name';
     }
     return $title;
+}
+add_filter('enter_title_here', 'school_student_title_placeholder', 10, 2);
 
+//change add title to add staff name
+function school_staff_title_placeholder($title, $post) {
+    if ($post->post_type === 'fwd-staff') {
+        return 'Add staff name';
+    }
+    return $title;
 }
 add_filter('enter_title_here', 'school_staff_title_placeholder', 10, 2);
+
