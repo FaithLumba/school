@@ -1,0 +1,5 @@
+@import "../../node_modules/aos/src/sass/aos.scss";
+
+body:has(.aos-init) {
+	overflow-x: hidden;
+}
