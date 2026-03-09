@@ -37,6 +37,40 @@ function school_enqueues() {
 // );
 // }
 
+// lightbox gallery
+if ( is_front_page() ) {
+	wp_enqueue_style(
+		'school-lightgallery',
+		'https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/css/lightgallery-bundle.min.css',
+		array(),
+		'2.8.3'
+	);
+
+	wp_enqueue_script(
+		'school-lightgallery',
+		'https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/lightgallery.umd.min.js',
+		array(),
+		'2.8.3',
+		array( 'strategy' => 'defer' )
+	);
+
+	wp_enqueue_script(
+		'school-lightgallery-thumbnail',
+		'https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/plugins/thumbnail/lg-thumbnail.umd.min.js',
+		array( 'school-lightgallery' ),
+		'2.8.3',
+		array( 'strategy' => 'defer' )
+	);
+
+	wp_enqueue_script(
+		'school-lightbox-settings',
+		get_theme_file_uri( 'assets/js/lightbox-settings.js' ),
+		array( 'school-lightgallery', 'school-lightgallery-thumbnail' ),
+		wp_get_theme()->get( 'Version' ),
+		array( 'strategy' => 'defer' )
+	);
+}
+
 }
 add_action( 'wp_enqueue_scripts', 'school_enqueues' );
 
@@ -77,3 +111,4 @@ require get_theme_file_path() . '/school-blocks/school-blocks.php';
 * Custom Post Types & Custom Taxonomies - If you pay attention, the get-theme-file-path() and get-template-directory() are two functions with different names, but their functionality is the same.
 */
 require get_template_directory() . '/inc/post-types-taxonomies.php';
+
